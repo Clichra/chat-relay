@@ -2,6 +2,7 @@ import http from "node:http";
 const SECRET = process.env.RELAY_SECRET || "";
 const PORT = Number(process.env.PORT || 10000);
 const server = http.createServer(async (req, res) => {
+  if (req.method === "GET" && req.url === "/health") { res.writeHead(200, {"content-type":"text/plain"}); res.end("ok"); return; }
   if (!SECRET || req.headers["x-relay-secret"] !== SECRET) { res.writeHead(403); res.end("forbidden"); return; }
   let u;
   try { u = new URL(String(req.headers["x-relay-url"])); } catch { res.writeHead(400); res.end("bad target"); return; }
